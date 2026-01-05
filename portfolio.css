@@ -1,0 +1,97 @@
+/* === Clean, responsive stylesheet for portfolio.html === */
+:root{
+  --bg: #f7fbff;
+  --accent: #58a6ff;
+  --muted: #6b7280;
+  --card: #ffffff;
+  --max-width: 1000px;
+}
+*{box-sizing: border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background:var(--bg);
+  color:#111827;
+  line-height:1.45;
+}
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  padding:0.75rem 1rem;
+  background:linear-gradient(90deg, var(--accent) 0%, #8fd1ff 100%);
+  color:#0b1b2b;
+  position:sticky;
+  top:0;
+  z-index:40;
+}
+header p{margin:0;font-weight:700;letter-spacing:1px}
+nav{display:flex;gap:.5rem;align-items:center}
+nav a.headerele{
+  color:#04263b;
+  text-decoration:none;
+  padding:.4rem .6rem;
+  border-radius:6px;
+  font-weight:600;
+  text-transform:capitalize;
+}
+nav a.headerele:hover{background:rgba(255,255,255,0.15)}
+
+/* Layout */
+.container{max-width:var(--max-width);margin:1.25rem auto;padding:0 1rem}
+.grid-container{
+  display:grid;
+  grid-template-columns: 1fr 320px;
+  gap:1.25rem;
+  align-items:start;
+}
+.grid-item{background:transparent;padding:0}
+
+/* Hero / profile image */
+.pg1{
+  width:180px;height:180px;border-radius:50%;
+  background-image:url("img.jpg");background-size:cover;background-position:center;
+  box-shadow:0 6px 18px rgba(2,6,23,0.08);
+  border:6px solid var(--card);
+  margin:0 auto;
+}
+
+/* Intro */
+.intro{margin:0;font-size:1.4rem}
+.intro1{margin:.4rem 0;color:var(--muted)}
+
+/* Contact icons */
+.contact{margin:0;padding:0}
+.contact a{display:inline-block;margin-right:.6rem}
+.icon{width:44px;height:44px;display:inline-block;border-radius:8px;overflow:hidden;vertical-align:middle}
+.icon img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Sections */
+.section{background:var(--card);border-radius:8px;padding:1rem;margin-bottom:1rem;box-shadow:0 6px 18px rgba(2,6,23,0.04)}
+.pg2,.pg3,.pg4,.pg5{padding:1rem}
+h2{margin:.25rem 0 .5rem;font-size:1.25rem}
+hr{border:0;border-top:1px solid #e6eef8;margin:0 0 .75rem}
+.about,.education,.skills{margin:0;color:#1f2937}
+.skillicon{width:48px;height:48px;margin:.25rem .5rem .25rem 0;vertical-align:middle}
+
+/* Lists and accomplishments */
+.accomplishment{margin:.5rem 0 0 1.25rem}
+.accomplishment li{margin:.5rem 0}
+
+/* Footer */
+footer{padding:1rem;text-align:center;color:var(--muted)}
+
+/* Responsive */
+@media (max-width:880px){
+  .grid-container{grid-template-columns:1fr;}
+  .pg1{width:140px;height:140px}
+}
+@media (max-width:420px){
+  nav{flex-wrap:wrap;justify-content:center}
+  .icon{width:40px;height:40px}
+  header{padding:.5rem}
+}
+/* Utility */
+.text-center{text-align:center}
